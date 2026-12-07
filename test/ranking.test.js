@@ -5,27 +5,26 @@ import { bradleyTerry, rankItems } from "../docs/ranking.js";
 
 const data = JSON.parse(readFileSync(new URL("../docs/features.json", import.meta.url)));
 
-test("features.json has 100 unique ids with known categories and tiers", () => {
+test("features.json has 250 stable unique ids with known categories and tiers", () => {
   const ids = data.features.map((f) => f.id);
-  assert.equal(ids.length, 100);
-  assert.equal(new Set(ids).size, 100);
+  assert.deepEqual(ids, Array.from({ length: 250 }, (_, i) => i + 1));
   for (const f of data.features) {
     assert.ok(data.categories[f.category], `unknown category ${f.category} on #${f.id}`);
     assert.ok(data.tiers[f.tier], `unknown tier ${f.tier} on #${f.id}`);
     assert.ok(f.text.length > 5 && f.text.length < 120, `text length on #${f.id}`);
   }
   const texts = data.features.map((f) => f.text.toLowerCase());
-  assert.equal(new Set(texts).size, 100, "duplicate capability text");
+  assert.equal(new Set(texts).size, 250, "duplicate capability text");
 });
 
-test("the difficulty ladder is a full 10 x 10 grid: every tier covers every category once", () => {
+test("every tier covers all domains, with 25 capabilities per tier and per domain", () => {
   const cells = new Set(data.features.map((f) => `${f.tier}:${f.category}`));
   assert.equal(cells.size, 100);
   for (const tier of Object.keys(data.tiers)) {
-    assert.equal(data.features.filter((f) => String(f.tier) === tier).length, 10, `tier ${tier}`);
+    assert.equal(data.features.filter((f) => String(f.tier) === tier).length, 25, `tier ${tier}`);
   }
   for (const category of Object.keys(data.categories)) {
-    assert.equal(data.features.filter((f) => f.category === category).length, 10, `category ${category}`);
+    assert.equal(data.features.filter((f) => f.category === category).length, 25, `category ${category}`);
   }
 });
 

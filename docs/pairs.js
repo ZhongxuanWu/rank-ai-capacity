@@ -17,7 +17,7 @@ export function rememberPair(recent, pair) {
 }
 
 /**
- * Picks the next pair. Favours capabilities with few comparisons so all 100 get ranked.
+ * Picks the next pair. Favours capabilities with few comparisons so all capabilities get ranked.
  * Half the pairs are close contests, which settle the order fastest: neighbouring design
  * tiers while votes are scarce, then capabilities ranked near each other by the community.
  *

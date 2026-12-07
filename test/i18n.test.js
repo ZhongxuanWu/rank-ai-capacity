@@ -31,6 +31,18 @@ const forms = (entry) => (typeof entry === "string" ? [entry] : Object.values(en
 const variables = (entry) => new Set(forms(entry).flatMap((text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])));
 const links = (entry) => forms(entry).map((text) => (text.match(/\[\[.+?\]\]/g) ?? []).length);
 
+test("every language describes the current catalog size", () => {
+  const total = features.features.length;
+  const keys = ["meta.voteDescription", "meta.leaderboardDescription", "vote.lede", "vote.nextText", "lb.intro", "ladder.dek", "faq.a3", "faq.a4"];
+  for (const { code } of languages) {
+    const { ui } = JSON.parse(read(`i18n/${code}.json`));
+    const localized = new Intl.NumberFormat(code, { useGrouping: false }).format(total);
+    for (const key of keys) {
+      assert.ok(ui[key].includes(String(total)) || ui[key].includes(localized), `${code}: ${key} has an outdated total`);
+    }
+  }
+});
+
 test("boot.js lists the languages Claude's documentation names, with Chinese in both scripts", () => {
   assert.deepEqual(
     languages.map((l) => l.code).sort(),
@@ -73,7 +85,7 @@ for (const { code } of languages.filter((l) => l.code !== "en")) {
       "feature ids",
     );
     for (const [id, text] of Object.entries(dictionary.features)) assert.ok(text.trim(), `feature ${id} empty`);
-    assert.equal(new Set(Object.values(dictionary.features)).size, 100, "feature texts must be unique");
+    assert.equal(new Set(Object.values(dictionary.features)).size, features.features.length, "feature texts must be unique");
   });
 }
 

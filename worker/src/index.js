@@ -8,6 +8,7 @@
 
 import data from "../../docs/features.json";
 import { bradleyTerry, rankItems } from "../../docs/ranking.js";
+import { snapshotMatchesCatalog } from "./snapshot.js";
 
 const FEATURE_IDS = data.features.map((f) => f.id);
 const VALID_IDS = new Set(FEATURE_IDS);
@@ -114,7 +115,10 @@ async function getRankings(env, cors) {
   const snapshot = snapshotResult.results[0];
   const version = versionResult.results[0]?.value ?? 0;
 
-  const fresh = snapshot && (snapshot.version === version || now - snapshot.computed_at < SNAPSHOT_TTL_MS);
+  const fresh =
+    snapshot &&
+    snapshotMatchesCatalog(snapshot.body, VALID_IDS) &&
+    (snapshot.version === version || now - snapshot.computed_at < SNAPSHOT_TTL_MS);
   const body = fresh ? snapshot.body : await recompute(env, version, now);
   memo = { at: now, body };
   return rankingResponse(body, cors);

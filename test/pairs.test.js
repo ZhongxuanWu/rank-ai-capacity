@@ -92,6 +92,6 @@ test("once every pair has a vote it still offers one, never the pair just shown"
 
 test("the recent list is capped", () => {
   let recent = [];
-  for (let i = 0; i < RECENT_PAIRS + 50; i++) recent = rememberPair(recent, [ids[i % 100], ids[(i + 1) % 100]]);
+  for (let i = 0; i < RECENT_PAIRS + 50; i++) recent = rememberPair(recent, [ids[i % ids.length], ids[(i + 1) % ids.length]]);
   assert.equal(recent.length, RECENT_PAIRS);
 });

@@ -1,8 +1,8 @@
 # Rank AI Capacity
 
-Which future AI capability arrives first? Visitors see two capabilities, for example *"Reconstruct lost historical texts and recover unrecorded events"* and *"Break pseudo-random mechanisms and deduce cryptographic keys"*, and pick the one they expect sooner. Everyone's votes combine into one public leaderboard of all 100 capabilities.
+Which future AI capability arrives first? Visitors see two capabilities, for example *"Reconstruct lost historical texts and recover unrecorded events"* and *"Break pseudo-random mechanisms and deduce cryptographic keys"*, and pick the one they expect sooner. Everyone's votes combine into one public leaderboard of all 250 capabilities.
 
-The 100 capabilities form a **difficulty ladder**: 10 tiers × 10 domains, from *Imminent* (close to what frontier AI can already do) to *Impossible in principle* (ruled out by known physics or logic). It follows the shape of a chart of projected capability milestones: expert cybersecurity → Millennium Prize → Nobel-level research → fusion and aging → lost texts and pseudo-random keys → simulated minds → quantum gravity → Laplace's Demon. Tiers are the designer's guess. They're never shown on vote cards and play no part in the ranking. The leaderboard compares them with where voters actually put each tier.
+The 250 capabilities form a **difficulty ladder**: 10 tiers and 10 domains, with 25 capabilities per tier and 25 per domain, from *Imminent* (close to what frontier AI can already do) to *Impossible in principle* (ruled out by known physics or logic). It follows the shape of a chart of projected capability milestones: expert cybersecurity → Millennium Prize → Nobel-level research → fusion and aging → lost texts and pseudo-random keys → simulated minds → quantum gravity → Laplace's Demon. Tiers are the designer's guess. They're never shown on vote cards and play no part in the ranking. The leaderboard compares them with where voters actually put each tier.
 
 - **Site:** https://zhongxuanwu.github.io/rank-ai-capacity/ (GitHub Pages, served from `docs/`)
 - **API:** https://rank-ai-capacity.rank-ai-capacity.workers.dev (Cloudflare Worker + D1)
@@ -12,7 +12,7 @@ The 100 capabilities form a **difficulty ladder**: 10 tiers × 10 domains, from 
 ```
 Browser (GitHub Pages, plain HTML/CSS/JS)
    │  POST /api/vote      {voter, sooner, later}
-   │  GET  /api/rankings  → ranked list of all 100
+   │  GET  /api/rankings  → ranked list of all 250
    ▼
 Cloudflare Worker (worker/src/index.js)
    │  validates, rate-limits per IP, upserts the vote
@@ -27,7 +27,7 @@ The site has no runtime dependencies and no build step. `wrangler` is the only n
 
 **Ranking.** Votes are fitted with a [Bradley–Terry model](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model) (`docs/ranking.js`, shared by the browser and the Worker). Each capability gets a strength. "Chance sooner" is the probability that it arrives before a typical capability (50% = middle of the pack). A weak prior keeps capabilities with few votes near 50% instead of jumping to the extremes.
 
-**Pair selection.** The browser favours capabilities with fewer comparisons. Half of the pairs are close contests, since those settle the order best: neighbouring difficulty tiers while votes are scarce, then capabilities ranked near each other once there are 300+ votes. It never repeats a pair the visitor already voted on, keeps any pair they've seen (voted or skipped) out for the next 300 pairs, and rests each capability for 3 pairs after it appears. The recent list is saved in `localStorage` (`rac:recent`), so a reload doesn't bring the last pairs back (`docs/pairs.js`).
+**Pair selection.** The browser favours capabilities with fewer comparisons. Half of the pairs are close contests, since those settle the order best: neighbouring difficulty tiers while votes are scarce, then capabilities ranked near each other once there are 300+ votes. It never repeats a pair the visitor already voted on, keeps any pair they've seen (voted or skipped) out for the next 300 pairs, and rests each capability for 3 pairs after it appears. The recent list is saved in `localStorage` (`rac:recent`), so a reload doesn't bring the last pairs back (`docs/pairs.js`). Changing language preserves the unanswered pair.
 
 **Pages.** The site has two pages, linked from the top bar.
 
@@ -52,7 +52,7 @@ The site has no runtime dependencies and no build step. `wrangler` is the only n
 | `docs/i18n.js` | Translation engine: loads strings, fills `data-i18n` elements, plurals, number formats, language picker |
 | `docs/i18n/*.json` | One file per language: interface strings, plus translated categories, tiers and capabilities |
 | `docs/styles.css` | Styles for both pages, light and dark |
-| `docs/features.json` | The 100 capabilities, 10 categories and 10 difficulty tiers |
+| `docs/features.json` | The 250 capabilities, 10 categories and 10 difficulty tiers |
 | `docs/ranking.js` | Bradley–Terry ranking (shared with the Worker) |
 | `docs/config.js` | The Worker URL the site talks to |
 | `worker/src/index.js` | The vote API |
@@ -110,21 +110,23 @@ npm run db:migrate:remote
 
 `docs/features.json` is read by both the site and the Worker, so redeploy the Worker after editing it.
 
+Deploy the Worker before publishing an expanded site so it accepts the new capability IDs. Saved ranking snapshots are automatically rebuilt when their IDs differ from the current catalog, even if no new votes have arrived. Existing votes keep their original IDs.
+
 - **Never renumber or reuse an `id`.** Stored votes refer to ids.
-- Each entry has `id`, `tier` (1–10), `category` and `text`. `npm test` checks that the list is still a full 10 × 10 grid. Relax that test if you add capabilities beyond 100.
+- Each entry has `id`, `tier` (1–10), `category` and `text`. `npm test` checks the 250 unique IDs, coverage of every domain at every tier, and 25 capabilities per tier and per domain. Update those expectations when expanding the catalog.
 - Rewording a capability is fine as long as its meaning stays the same.
 - To retire one, remove it from the list and redeploy. Its old votes stay in the database but drop out of the ranking.
-- To add one, give it a new id (101, 102, …).
+- To add one, give it a new id (251, 252, …).
 - Update the same id under `features` in every `docs/i18n/*.json` file (except `en.json`, which uses `features.json` directly). `npm test` fails if a translation is missing.
 
 ## Translations
 
 English interface strings live in `docs/i18n/en.json` under `ui`. Each other language has a file with the same `ui` keys plus translated `categories`, `tiers` and `features`. Capability ids and category keys never change, so votes are the same in every language.
 
-- **Placeholders** such as `{count}` or `{author}` must appear in every translation. Text in `[[double brackets]]` becomes a link.
+- **Placeholders** such as `{count}` or `{tier}` must appear in every translation. Text in `[[double brackets]]` becomes a link.
 - **Plurals** are objects keyed by [plural category](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) (`one`, `few`, `other`, …). Every plural object needs `other`. Languages without plural forms can use a plain string.
 - **In HTML**, `data-i18n="key"` sets text, `data-i18n-html="key"` fills `{name}` with the child marked `data-slot="name"`, and `data-i18n-attr="title:key;aria-label:key"` sets attributes.
-- **To add a language**, add it to the list in `docs/boot.js`, with `dir: "rtl"` for right-to-left scripts and `fonts` if Inter Tight and Newsreader can't render it, then create `docs/i18n/<code>.json`. `npm test` checks that every file has every key, the same placeholders and links as English, and all 100 capabilities.
+- **To add a language**, add it to the list in `docs/boot.js`, with `dir: "rtl"` for right-to-left scripts and `fonts` if Inter Tight and Newsreader can't render it, then create `docs/i18n/<code>.json`. `npm test` checks that every file has every key, the same placeholders and links as English, and all 250 capabilities.
 
 ## Useful queries
 

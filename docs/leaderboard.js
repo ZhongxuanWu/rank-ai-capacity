@@ -281,7 +281,7 @@ function rowHTML(row) {
   </tr>`;
 }
 
-// For each design tier, where the community places its 10 capabilities: the span from
+// For each design tier, where the community places its capabilities: the span from
 // its soonest to latest member, and the average rank.
 function renderLadder() {
   const c = state.community;

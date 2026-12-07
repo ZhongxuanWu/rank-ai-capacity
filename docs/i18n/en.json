@@ -1,9 +1,9 @@
 {
   "ui": {
     "meta.voteTitle": "Rank AI Capacity",
-    "meta.voteDescription": "Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.",
+    "meta.voteDescription": "Which future AI capability arrives first? Pick one from each pair and help rank 250 future AI capabilities.",
     "meta.leaderboardTitle": "Leaderboard · Rank AI Capacity",
-    "meta.leaderboardDescription": "How everyone ranks 100 future AI capabilities, from imminent to impossible.",
+    "meta.leaderboardDescription": "How everyone ranks 250 future AI capabilities, from imminent to impossible.",
 
     "nav.home": "Rank AI Capacity home",
     "nav.pages": "Pages",
@@ -23,7 +23,7 @@
     "tier.short": "T{n}",
 
     "vote.title": "Which will AI achieve first?",
-    "vote.lede": "Pick the capability you think AI will reach sooner. There's no right answer. Your picks join everyone else's to rank all 100.",
+    "vote.lede": "Pick the capability you think AI will reach sooner. There's no right answer. Your picks join everyone else's to rank all 250.",
     "vote.step1": "Read both capabilities",
     "vote.step2": "Click the one AI will reach first",
     "vote.step3": "Keep going, or skip a pair you can't call",
@@ -39,14 +39,14 @@
     "vote.saved": "Saved: “{text}” comes sooner. Next pair.",
     "vote.loadError": "Couldn't load the capability list.",
     "vote.reload": "Please reload the page.",
-    "vote.nextText": "See how everyone ranks all 100 capabilities.",
+    "vote.nextText": "See how everyone ranks all 250 capabilities.",
     "vote.communityEmpty": "No votes yet. Yours will be the first.",
     "vote.community": "{votes} so far from {people}.",
     "status.rateLimited": "You're voting faster than the server accepts. Your votes are saved and will be sent in a minute.",
     "status.offline": "Can't reach the vote server. Your votes are saved on this device and will be sent when it's back.",
 
     "lb.title": "Future AI Capability Leaderboard",
-    "lb.intro": "How everyone ranks 100 future AI capabilities, from soonest to latest. Each vote compares two capabilities. The ranking combines all of them and refreshes every couple of minutes.",
+    "lb.intro": "How everyone ranks 250 future AI capabilities, from soonest to latest. Each vote compares two capabilities. The ranking combines all of them and refreshes every couple of minutes.",
     "lb.voteCta": "Vote on pairs",
     "lb.highlights": "Highlights",
 
@@ -101,7 +101,7 @@
     "stats.community": "Everyone's ranking of all {total} capabilities from {votes} · updated {time}.",
 
     "ladder.title": "Difficulty ladder",
-    "ladder.dek": "We designed the 100 capabilities as 10 tiers of 10, one per domain in every tier. The ladder runs from imminent to impossible, like a chart of projected capability milestones. Tiers are our guess. Here is where voters actually place each tier.",
+    "ladder.dek": "The 250 capabilities cover 10 domains across 10 difficulty tiers, with 25 capabilities per tier. The ladder runs from imminent to impossible, like a chart of projected capability milestones. Tiers are our guess. Here is where voters actually place each tier.",
     "ladder.tier": "Tier",
     "ladder.where": "Where voters put it",
     "ladder.direction": "soonest → latest",
@@ -115,9 +115,9 @@
     "faq.q2": "What does “Chance sooner” mean?",
     "faq.a2": "The probability, according to the model, that the capability arrives before a typical capability on this list. 50% is the middle of the pack. 90% means voters expect it far earlier than most. 10% means far later.",
     "faq.q3": "What are the difficulty tiers?",
-    "faq.a3": "The 100 capabilities form a 10 × 10 grid: 10 tiers, each with one capability from each of 10 domains. Tier 1 is close to what frontier AI can already do. Tier 10 is ruled out by known physics or logic, if they hold. The tiers are the designer's guess and play no part in the ranking. Vote cards don't show them, so they don't sway your answer. The Biggest surprise card and the difficulty ladder show where voters disagree with the design.",
+    "faq.a3": "The 250 capabilities cover 10 domains across 10 difficulty tiers, with 25 capabilities per tier. Tier 1 is close to what frontier AI can already do. Tier 10 is ruled out by known physics or logic, if they hold. The tiers are the designer's guess and play no part in the ranking. Vote cards don't show them, so they don't sway your answer. The Biggest surprise card and the difficulty ladder show where voters disagree with the design.",
     "faq.q4": "How are the pairs chosen?",
-    "faq.a4": "Capabilities with fewer votes come up more often, so all 100 get compared. Half the pairs are close contests. Early on that means neighbouring tiers, and once there are enough votes it means capabilities ranked near each other. Pairs you've already voted on are skipped.",
+    "faq.a4": "Capabilities with fewer votes come up more often, so all 250 get compared. Half the pairs are close contests. Early on that means neighbouring tiers, and once there are enough votes it means capabilities ranked near each other. Pairs you've already voted on are skipped.",
     "faq.q5": "Is voting anonymous? Can I change a vote?",
     "faq.a5": "Yes, and yes. Your browser keeps a random ID, and voting on the same pair again replaces your earlier answer. The server stores a salted hash of your IP address only to rate-limit spam. The “Your votes” tab is computed in your browser from the votes saved on this device.",
     "faq.q6": "Can I get the data?",

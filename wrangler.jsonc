@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rank-ai-capacity",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Daily cleanup of expired rate-limit rows.
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    // Sites allowed to submit votes from a browser. localhost / 127.0.0.1 are always allowed for development.
+    "ALLOWED_ORIGINS": "https://zhongxuanwu.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rank-ai-capacity",
+      "database_id": "7cc91c0c-3b8b-499b-8ab3-c86087680ab1",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
+  // Secret (not in this file): IP_SALT, set with `npx wrangler secret put IP_SALT`.
+}

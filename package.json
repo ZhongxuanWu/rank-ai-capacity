@@ -1,0 +1,23 @@
+{
+  "name": "rank-ai-capacity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crowd-ranked timeline of future AI capabilities. Static site on GitHub Pages, votes stored by a Cloudflare Worker + D1.",
+  "type": "module",
+  "scripts": {
+    "site": "python3 -m http.server 8000 --directory docs",
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply rank-ai-capacity --local",
+    "db:migrate:remote": "wrangler d1 migrations apply rank-ai-capacity --remote",
+    "deploy": "wrangler deploy",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZhongxuanWu/rank-ai-capacity.git"
+  },
+  "homepage": "https://zhongxuanwu.github.io/rank-ai-capacity/",
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "फ़िल्टर करें, जैसे फ़्यूज़न, भाषा, मंगल",
     "board.category": "श्रेणी:",
     "board.tier": "स्तर:",
+    "board.show": "दिखाएँ:",
+    "board.showing": "{total} में से {shown} दिखाए जा रहे हैं",
     "board.all": "सभी",
     "board.whose": "किसकी रैंकिंग",
     "board.everyone": "सभी लोग",

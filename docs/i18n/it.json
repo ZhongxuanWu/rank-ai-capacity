@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "Filtra, ad es. fusione, lingua, Marte",
     "board.category": "Categoria:",
     "board.tier": "Livello:",
+    "board.show": "Mostra:",
+    "board.showing": "Visualizzati {shown} su {total}",
     "board.all": "Tutte",
     "board.whose": "Classifica di chi",
     "board.everyone": "Tutti",

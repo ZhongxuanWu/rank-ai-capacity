@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "تصفية، مثل: الاندماج، اللغة، المريخ",
     "board.category": "الفئة:",
     "board.tier": "المستوى:",
+    "board.show": "عرض:",
+    "board.showing": "عرض {shown} من أصل {total}",
     "board.all": "الكل",
     "board.whose": "ترتيب مَن",
     "board.everyone": "الجميع",

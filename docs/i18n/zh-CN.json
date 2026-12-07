@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "筛选，例如：核聚变、语言、火星",
     "board.category": "类别：",
     "board.tier": "等级：",
+    "board.show": "显示:",
+    "board.showing": "显示 {total} 项中的 {shown} 项",
     "board.all": "全部",
     "board.whose": "谁的排名",
     "board.everyone": "所有人",

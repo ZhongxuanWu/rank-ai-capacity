@@ -466,8 +466,9 @@ td.c-chance { white-space: nowrap; }
   .next-panel { margin-top: 28px; }
 
   .cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .chip-select { flex: 1 1 0; min-width: 0; }
+  .chip-select { flex: 1 1 calc(50% - 4px); min-width: 0; }
   .chip-select select { flex: 1; min-width: 0; max-width: none; }
+  .chip-select.row-limit { flex: 0 0 auto; }
   .segmented { margin-inline-start: 0; flex-basis: 100%; }
   .segmented button { flex: 1; }
 

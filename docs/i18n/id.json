@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "Saring, mis. fusi, bahasa, Mars",
     "board.category": "Kategori:",
     "board.tier": "Tingkat:",
+    "board.show": "Tampilkan:",
+    "board.showing": "Menampilkan {shown} dari {total}",
     "board.all": "Semua",
     "board.whose": "Peringkat siapa",
     "board.everyone": "Semua orang",

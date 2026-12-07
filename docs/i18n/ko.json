@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "필터 (예: 핵융합, 언어, 화성)",
     "board.category": "분야:",
     "board.tier": "단계:",
+    "board.show": "표시:",
+    "board.showing": "전체 {total}개 중 {shown}개 표시",
     "board.all": "전체",
     "board.whose": "누구의 순위",
     "board.everyone": "모두",

@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "絞り込み（例：核融合、言語、火星）",
     "board.category": "カテゴリ：",
     "board.tier": "レベル：",
+    "board.show": "表示件数:",
+    "board.showing": "{total} 件中 {shown} 件を表示",
     "board.all": "すべて",
     "board.whose": "誰のランキング",
     "board.everyone": "みんな",

@@ -88,11 +88,15 @@
             <label class="chip-select"><span data-i18n="board.tier">Tier:</span>
               <select id="tier"><option value="" data-i18n="board.all">All</option></select>
             </label>
+            <label class="chip-select row-limit"><span data-i18n="board.show">Show:</span>
+              <select id="row-limit" aria-controls="board-table"></select>
+            </label>
             <div class="segmented" role="tablist" data-i18n-attr="aria-label:board.whose" aria-label="Whose ranking">
               <button type="button" role="tab" id="tab-community" aria-selected="true" aria-controls="board-table" data-view="community" data-i18n="board.everyone">Everyone</button>
               <button type="button" role="tab" id="tab-mine" aria-selected="false" aria-controls="board-table" data-view="mine" data-i18n="board.mine">Your votes</button>
             </div>
           </div>
+          <p class="stats" id="board-count" role="status" hidden></p>
         </div>
 
         <div class="table-wrap">

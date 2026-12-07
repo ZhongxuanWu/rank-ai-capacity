@@ -4,8 +4,10 @@ import { escapeHTML, formatNumber, formatPercent, initI18n, isRTL, t, tHTML, tie
 import { API_BASE, createVoteQueue, fetchRankings, initTheme, loadFeatures, loadMyVotes, pageLink } from "./shared.js";
 
 const REFRESH_MS = 60_000;
-const SURPRISE_MIN_VOTES = 200; // below this, rank-vs-tier gaps are mostly noise
+const DEFAULT_ROW_LIMIT = "50";
+const ROW_LIMITS = ["25", DEFAULT_ROW_LIMIT, "100", "all"];
 const DEFAULT_SORT_DIRECTION = { rank: "asc", votes: "desc", tier: "asc" };
+const requestedLimit = new URLSearchParams(location.search).get("limit");
 
 const state = {
   data: null,
@@ -14,6 +16,7 @@ const state = {
   myVotes: loadMyVotes(),
   view: new URLSearchParams(location.search).get("view") === "mine" ? "mine" : "community",
   sort: { key: "rank", direction: "asc" },
+  limit: ROW_LIMITS.includes(requestedLimit) ? requestedLimit : DEFAULT_ROW_LIMIT,
 };
 
 const byId = (id) => document.getElementById(id);
@@ -24,6 +27,8 @@ const els = {
   search: byId("search"),
   category: byId("category"),
   tier: byId("tier"),
+  limit: byId("row-limit"),
+  count: byId("board-count"),
   board: byId("board"),
   empty: byId("empty"),
   ladder: byId("ladder-list"),
@@ -54,6 +59,11 @@ async function init() {
 
   for (const [key, label] of Object.entries(state.data.categories)) els.category.add(new Option(label, key));
   for (const [key, info] of Object.entries(state.data.tiers)) els.tier.add(new Option(tierLabel(key, info.name), key));
+  for (const limit of ROW_LIMITS) {
+    const label = limit === "all" ? `${t("board.all")} (${formatNumber(state.data.features.length)})` : formatNumber(Number(limit));
+    els.limit.add(new Option(label, limit));
+  }
+  els.limit.value = state.limit;
   if (API_BASE) byId("api-link").href = `${API_BASE}/api/rankings`; // looked up late: translation re-creates the link
 
   renderAll();
@@ -74,6 +84,14 @@ function bindEvents() {
   els.search.addEventListener("input", renderBoard);
   els.category.addEventListener("change", renderBoard);
   els.tier.addEventListener("change", renderBoard);
+  els.limit.addEventListener("change", () => {
+    state.limit = els.limit.value;
+    const url = new URL(location.href);
+    if (state.limit === DEFAULT_ROW_LIMIT) url.searchParams.delete("limit");
+    else url.searchParams.set("limit", state.limit);
+    history.replaceState(null, "", url);
+    renderBoard();
+  });
   for (const tab of els.tabs) {
     tab.addEventListener("click", () => {
       selectTab(tab.dataset.view);
@@ -170,10 +188,12 @@ function topListHTML(rows) {
 
 // The capability whose community rank is furthest from its design tier.
 function surpriseHTML(c) {
-  if (c.totalVotes < SURPRISE_MIN_VOTES) {
-    return escapeHTML(t("card.surpriseNeeds", { count: SURPRISE_MIN_VOTES - c.totalVotes }));
+  // Keep the same evidence per capability as the catalog grows.
+  const minVotes = state.data.features.length * 2;
+  if (c.totalVotes < minVotes) {
+    return escapeHTML(t("card.surpriseNeeds", { count: minVotes - c.totalVotes }));
   }
-  const perTier = c.features.length / Object.keys(state.data.tiers).length;
+  const perTier = state.data.features.length / Object.keys(state.data.tiers).length;
   let best = null;
   for (const row of c.features) {
     if (row.n < 5) continue;
@@ -207,7 +227,11 @@ function renderBoard() {
     );
   });
 
-  els.board.innerHTML = sortRows(visible).map(rowHTML).join("");
+  const sorted = sortRows(visible);
+  const shown = state.limit === "all" ? sorted : sorted.slice(0, Number(state.limit));
+  els.board.innerHTML = shown.map(rowHTML).join("");
+  els.count.textContent = t("board.showing", { shown: shown.length, total: visible.length });
+  els.count.hidden = rows.length === 0;
 
   let empty = "";
   if (rows.length === 0) {

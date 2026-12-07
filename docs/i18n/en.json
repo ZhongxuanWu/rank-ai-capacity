@@ -73,6 +73,8 @@
     "board.filterPlaceholder": "Filter, e.g. fusion, language, Mars",
     "board.category": "Category:",
     "board.tier": "Tier:",
+    "board.show": "Show:",
+    "board.showing": "Showing {shown} of {total}",
     "board.all": "All",
     "board.whose": "Whose ranking",
     "board.everyone": "Everyone",

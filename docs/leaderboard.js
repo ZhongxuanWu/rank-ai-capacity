@@ -28,7 +28,6 @@ const els = {
   category: byId("category"),
   tier: byId("tier"),
   limit: byId("row-limit"),
-  count: byId("board-count"),
   board: byId("board"),
   empty: byId("empty"),
   ladder: byId("ladder-list"),
@@ -230,8 +229,6 @@ function renderBoard() {
   const sorted = sortRows(visible);
   const shown = state.limit === "all" ? sorted : sorted.slice(0, Number(state.limit));
   els.board.innerHTML = shown.map(rowHTML).join("");
-  els.count.textContent = t("board.showing", { shown: shown.length, total: visible.length });
-  els.count.hidden = rows.length === 0;
 
   let empty = "";
   if (rows.length === 0) {

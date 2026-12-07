@@ -41,7 +41,8 @@ export async function initI18n({ beforeLanguageChange } = {}) {
 
 async function loadDictionary(code) {
   try {
-    const response = await fetch(`i18n/${code}.json`);
+    // Revalidate so new interface labels do not use an older cached dictionary.
+    const response = await fetch(`i18n/${code}.json`, { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   } catch (err) {
@@ -131,7 +132,11 @@ export function escapeHTML(text) {
 /* ---------- Page ---------- */
 
 export function applyTranslations(root = document) {
-  for (const el of root.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const el of root.querySelectorAll("[data-i18n]")) {
+    const translated = t(el.dataset.i18n);
+    // Keep the readable HTML fallback when a translation is unavailable.
+    if (translated !== el.dataset.i18n) el.textContent = translated;
+  }
   for (const el of root.querySelectorAll("[data-i18n-html]")) {
     const slots = {};
     for (const slot of el.querySelectorAll("[data-slot]")) slots[slot.dataset.slot] = { html: slot.outerHTML };

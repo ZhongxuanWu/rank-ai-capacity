@@ -1,4 +1,4 @@
-// Bradley–Terry ranking, shared by the browser (docs/app.js) and the Worker (worker/src/index.js).
+// Bradley–Terry ranking, shared by the browser (docs/leaderboard.js) and the Worker (worker/src/index.js).
 //
 // Every vote says "capability X arrives sooner than capability Y". The model gives each
 // capability a strength s, and assumes P(X before Y) = s_X / (s_X + s_Y). We fit the

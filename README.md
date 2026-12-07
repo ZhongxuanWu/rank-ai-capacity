@@ -1,8 +1,8 @@
 # Rank AI Capacity
 
-Which future AI capability arrives first? Visitors see two capabilities, for example *"Reconstruct lost historical texts and recover unrecorded events"* and *"Break pseudo-random mechanisms and deduce cryptographic keys"*, and pick the one they expect sooner. Everyone's votes combine into one public leaderboard of all 100 capabilities, shown on the same page.
+Which future AI capability arrives first? Visitors see two capabilities, for example *"Reconstruct lost historical texts and recover unrecorded events"* and *"Break pseudo-random mechanisms and deduce cryptographic keys"*, and pick the one they expect sooner. Everyone's votes combine into one public leaderboard of all 100 capabilities.
 
-The 100 capabilities form a **difficulty ladder**: 10 tiers × 10 domains, from *Imminent* (close to what frontier AI can already do) to *Impossible in principle* (ruled out by known physics or logic). It follows the shape of a chart of projected capability milestones: expert cybersecurity → Millennium Prize → Nobel-level research → fusion and aging → lost texts and pseudo-random keys → simulated minds → quantum gravity → Laplace's Demon. Tiers are the designer's guess. They're never shown on vote cards and play no part in the ranking. The page compares them with where voters actually put each tier.
+The 100 capabilities form a **difficulty ladder**: 10 tiers × 10 domains, from *Imminent* (close to what frontier AI can already do) to *Impossible in principle* (ruled out by known physics or logic). It follows the shape of a chart of projected capability milestones: expert cybersecurity → Millennium Prize → Nobel-level research → fusion and aging → lost texts and pseudo-random keys → simulated minds → quantum gravity → Laplace's Demon. Tiers are the designer's guess. They're never shown on vote cards and play no part in the ranking. The leaderboard compares them with where voters actually put each tier.
 
 - **Site:** https://zhongxuanwu.github.io/rank-ai-capacity/ (GitHub Pages, served from `docs/`)
 - **API:** https://rank-ai-capacity.rank-ai-capacity.workers.dev (Cloudflare Worker + D1)
@@ -29,7 +29,12 @@ The site has no runtime dependencies and no build step. `wrangler` is the only n
 
 **Pair selection.** The browser favours capabilities with fewer comparisons. Half of the pairs are close contests, since those settle the order best: neighbouring difficulty tiers while votes are scarce, then capabilities ranked near each other once there are 300+ votes. It avoids pairs the visitor already voted on.
 
-**Page sections.** Summary cards (expected soonest, expected last, biggest surprise versus design tier, participation), the voting panel, the sortable and filterable leaderboard table, the difficulty ladder (where voters place each tier), and an FAQ. The "Your votes" tab ranks only the visitor's own votes, computed in the browser from `localStorage`. The visual style follows the Artificial Analysis model leaderboard: light-gray page, white table band, serif headlines, violet accent.
+**Pages.** The site has two pages, linked from the top bar.
+
+- **Vote** (`index.html`) is the landing page and does one thing: a question, two capabilities and a "This comes first" button on each. A three-step how-to shows until a visitor has cast 3 votes. Arrow keys pick and `S` skips. A link at the bottom leads to the leaderboard.
+- **Leaderboard** (`leaderboard.html`) has summary cards (expected soonest, expected last, biggest surprise versus design tier, participation), the sortable and filterable rankings table, the difficulty ladder (where voters place each tier) and an FAQ. The "Your votes" tab (`leaderboard.html?view=mine`) ranks only the visitor's own votes, computed in the browser from `localStorage`.
+
+**Theme.** Light by default, with a dark mode button in the top bar. The choice is saved in `localStorage` (`rac:theme`) and applied by a small inline script in each page's `<head>` before the page paints, so it doesn't flash. The visual style follows the Artificial Analysis model leaderboard: light-gray page, white table band, serif headlines, violet accent.
 
 **Privacy and abuse.** Each browser gets a random voter ID. The server stores a salted SHA-256 hash of the IP address (secret `IP_SALT`) only for rate limiting: 40 votes per minute and 600 per hour per IP. Browsers can only vote from origins listed in `ALLOWED_ORIGINS` (plus `localhost`).
 
@@ -37,7 +42,10 @@ The site has no runtime dependencies and no build step. `wrangler` is the only n
 
 | Path | What it is |
 |---|---|
-| `docs/index.html`, `styles.css`, `app.js` | The site |
+| `docs/index.html`, `vote.js` | Vote page |
+| `docs/leaderboard.html`, `leaderboard.js` | Leaderboard page |
+| `docs/shared.js` | Code both pages use: API calls, vote queue, local storage, theme switch |
+| `docs/styles.css` | Styles for both pages, light and dark |
 | `docs/features.json` | The 100 capabilities, 10 categories and 10 difficulty tiers |
 | `docs/ranking.js` | Bradley–Terry ranking (shared with the Worker) |
 | `docs/config.js` | The Worker URL the site talks to |
@@ -70,7 +78,7 @@ In a second terminal:
 npm run site           # static site on http://localhost:8000
 ```
 
-Then open http://localhost:8000/?api=http://127.0.0.1:8787 so the page talks to the local Worker instead of production.
+Then open http://localhost:8000/?api=http://127.0.0.1:8787 so the site talks to the local Worker instead of production. Links between the two pages keep the `?api=` setting.
 
 ```bash
 npm test

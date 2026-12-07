@@ -4,182 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rank AI Capacity</title>
-  <meta name="description" content="A crowd-ranked leaderboard of 100 future AI capabilities, from imminent to impossible. Vote on which comes first.">
+  <meta name="description" content="Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.">
   <meta property="og:title" content="Rank AI Capacity">
-  <meta property="og:description" content="Which future AI capability arrives first? Vote on pairs and see the live community ranking of 100 milestones.">
+  <meta property="og:description" content="Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.">
   <meta property="og:type" content="website">
+  <script>try { if (localStorage.getItem("rac:theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M7 9h6M7 16h11M7 23h18' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <script type="module" src="vote.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Rank AI Capacity, back to top">
+    <a class="brand" href="index.html" data-page aria-label="Rank AI Capacity home">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h5M3 10h9M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span>Rank AI Capacity</span>
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#vote">Vote</a>
-      <a href="#leaderboard">Leaderboard</a>
-      <a href="#ladder">Difficulty ladder</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html" data-page aria-current="page">Vote</a>
+      <a href="leaderboard.html" data-page>Leaderboard</a>
     </nav>
-    <a class="btn btn-dark" href="https://github.com/ZhongxuanWu/rank-ai-capacity">GitHub <span aria-hidden="true">↗</span></a>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+      <a class="btn btn-dark" href="https://github.com/ZhongxuanWu/rank-ai-capacity">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero page">
-      <h1>Future AI Capability Leaderboard: which of 100 milestones will AI reach first?</h1>
-      <div class="hero-side">
-        <p>100 capabilities, from things frontier AI can almost do today to things that may be impossible in principle. You pick which of two arrives sooner. Every vote feeds one live community ranking.</p>
-        <p>For how the ranking and the difficulty tiers work, see the <a href="#faq">FAQ</a>.</p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="#vote">Start voting <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-outline" href="#leaderboard">See the leaderboard <span aria-hidden="true">↓</span></a>
-      </div>
+  <main class="vote-page page">
+    <section class="intro" aria-labelledby="vote-title">
+      <p class="eyebrow">100 future AI capabilities · ranked by everyone</p>
+      <h1 id="vote-title">Which will AI achieve first?</h1>
+      <p class="lede">Pick the capability you think AI will reach sooner. There's no right answer. Your picks join everyone else's to rank all 100.</p>
     </section>
 
-    <section class="cards page" aria-label="Highlights">
-      <article class="card">
-        <header><span class="pill">Expected soonest</span></header>
-        <div id="card-soon">Loading…</div>
-      </article>
-      <article class="card">
-        <header><span class="pill">Expected last</span></header>
-        <div id="card-late">Loading…</div>
-      </article>
-      <article class="card">
-        <header><span class="pill">Biggest surprise</span></header>
-        <div id="card-surprise">Loading…</div>
-      </article>
-      <article class="card">
-        <header><span class="pill">Participation</span><span class="live" id="card-live" hidden>Live</span></header>
-        <div id="card-votes">Loading…</div>
-      </article>
-    </section>
+    <ol class="steps" id="steps" aria-label="How it works">
+      <li><b>1</b>Read both capabilities</li>
+      <li><b>2</b>Click the one AI will reach first</li>
+      <li><b>3</b>Keep going, or skip a pair you can't call</li>
+    </ol>
 
-    <section id="vote" class="vote page" aria-labelledby="vote-title">
-      <div class="vote-head">
-        <div>
-          <h2 id="vote-title">Which will AI achieve first?</h2>
-          <p class="hint">Click a card, or press <kbd>←</kbd> or <kbd>→</kbd>. Press <kbd>S</kbd> to skip.</p>
-        </div>
-        <div class="vote-meta">
-          <span id="my-count">You haven't voted yet</span>
-          <button type="button" class="btn btn-outline btn-sm" id="skip">Skip pair</button>
-        </div>
+    <div class="duel">
+      <button type="button" class="option" id="opt-left">
+        <span class="opt-top"><span class="pill pill-cat"><i class="dot"></i><span class="opt-cat"></span></span><kbd aria-hidden="true">←</kbd></span>
+        <span class="opt-text">Loading…</span>
+        <span class="choose" aria-hidden="true"></span>
+      </button>
+      <span class="vs" aria-hidden="true">or</span>
+      <button type="button" class="option" id="opt-right">
+        <span class="opt-top"><span class="pill pill-cat"><i class="dot"></i><span class="opt-cat"></span></span><kbd aria-hidden="true">→</kbd></span>
+        <span class="opt-text">Loading…</span>
+        <span class="choose" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="vote-foot">
+      <div class="foot-left">
+        <button type="button" class="btn btn-outline btn-sm" id="skip">Skip this pair</button>
+        <span id="progress">You haven't voted yet.</span>
       </div>
+      <p class="hint">Keyboard: <kbd>←</kbd> <kbd>→</kbd> to pick, <kbd>S</kbd> to skip</p>
+    </div>
+    <p id="vote-status" class="status" role="status" aria-live="polite"></p>
+    <p class="sr-only" id="sr-live" aria-live="polite"></p>
 
-      <div class="duel">
-        <button type="button" class="option" id="opt-left">
-          <span class="opt-top"><span class="pill pill-cat"><i class="dot"></i><span class="opt-cat"></span></span><kbd aria-hidden="true">←</kbd></span>
-          <span class="opt-text">Loading…</span>
-          <span class="verdict" aria-hidden="true"></span>
-        </button>
-        <span class="vs" aria-hidden="true">vs</span>
-        <button type="button" class="option" id="opt-right">
-          <span class="opt-top"><span class="pill pill-cat"><i class="dot"></i><span class="opt-cat"></span></span><kbd aria-hidden="true">→</kbd></span>
-          <span class="opt-text">Loading…</span>
-          <span class="verdict" aria-hidden="true"></span>
-        </button>
-      </div>
-      <p id="vote-status" class="status" role="status" aria-live="polite"></p>
-      <p class="sr-only" id="sr-live" aria-live="polite"></p>
-    </section>
-
-    <section id="leaderboard" class="band" aria-labelledby="board-title">
-      <div class="page">
-        <div class="board-top">
-          <h2 id="board-title">Leaderboard</h2>
-          <p class="stats" id="stats">Loading the ranking…</p>
-        </div>
-
-        <div class="toolbar">
-          <input type="search" id="search" class="filter" placeholder="Filter, e.g. fusion, language, Mars" aria-label="Filter capabilities">
-          <div class="toolbar-row">
-            <label class="chip-select"><span>Category:</span>
-              <select id="category"><option value="">All</option></select>
-            </label>
-            <label class="chip-select"><span>Tier:</span>
-              <select id="tier"><option value="">All</option></select>
-            </label>
-            <div class="segmented" role="tablist" aria-label="Whose ranking">
-              <button type="button" role="tab" id="tab-community" aria-selected="true" aria-controls="board-table" data-view="community">Everyone</button>
-              <button type="button" role="tab" id="tab-mine" aria-selected="false" aria-controls="board-table" data-view="mine">Your votes</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="board" id="board-table">
-            <colgroup>
-              <col class="col-rank"><col class="col-cap"><col class="col-chance"><col class="col-votes"><col class="col-tier">
-            </colgroup>
-            <thead>
-              <tr class="groups">
-                <th colspan="2"></th>
-                <th colspan="2" class="group">Community <span aria-hidden="true">↦</span></th>
-                <th class="group">Design <span aria-hidden="true">↦</span></th>
-              </tr>
-              <tr>
-                <th class="c-rank" aria-sort="ascending"><button type="button" data-sort="rank">#<i aria-hidden="true"></i></button></th>
-                <th class="c-cap">Capability</th>
-                <th class="c-chance"><span class="th-label">Chance sooner</span><small>vs. a typical capability</small></th>
-                <th class="c-votes"><button type="button" data-sort="votes">Votes<i aria-hidden="true"></i></button></th>
-                <th class="c-tier"><button type="button" data-sort="tier">Difficulty tier<i aria-hidden="true"></i></button></th>
-              </tr>
-            </thead>
-            <tbody id="board"></tbody>
-          </table>
-          <p class="empty" id="empty" hidden></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="ladder" class="ladder page" aria-labelledby="ladder-title">
-      <h2 id="ladder-title" class="rule-title">Difficulty ladder</h2>
-      <p class="section-dek">We designed the 100 capabilities as 10 tiers of 10, one per domain in every tier. The ladder runs from imminent to impossible, like a chart of projected capability milestones. Tiers are our guess. Here is where voters actually place each tier.</p>
-      <div class="ladder-head" aria-hidden="true">
-        <span>Tier</span><span></span><span>Where voters put it</span><span>Avg. rank</span>
-      </div>
-      <ol class="ladder-list" id="ladder-list"></ol>
-    </section>
-
-    <section id="faq" class="faq page" aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
-      <details>
-        <summary>How is the ranking calculated?</summary>
-        <p>Each vote is one comparison: you expect AI to reach capability A before capability B. All comparisons are fitted with a Bradley–Terry model, the method behind chess ratings and many leaderboards. It gives every capability a strength, and the list is sorted by strength. A weak prior keeps capabilities with only a few votes near the middle instead of letting one vote send them to the top or bottom.</p>
-      </details>
-      <details>
-        <summary>What does “Chance sooner” mean?</summary>
-        <p>The probability, according to the model, that the capability arrives before a typical capability on this list. 50% is the middle of the pack. 90% means voters expect it far earlier than most. 10% means far later.</p>
-      </details>
-      <details>
-        <summary>What are the difficulty tiers?</summary>
-        <p>The 100 capabilities form a 10 × 10 grid: 10 tiers, each with one capability from each of 10 domains. Tier 1 is close to what frontier AI can already do. Tier 10 is ruled out by known physics or logic, if they hold. The tiers are the designer's guess and play no part in the ranking. Vote cards don't show them, so they don't sway your answer. The Biggest surprise card and the difficulty ladder show where voters disagree with the design.</p>
-      </details>
-      <details>
-        <summary>How are the pairs chosen?</summary>
-        <p>Capabilities with fewer votes come up more often, so all 100 get compared. Half the pairs are close contests. Early on that means neighbouring tiers, and once there are enough votes it means capabilities ranked near each other. Pairs you've already voted on are skipped.</p>
-      </details>
-      <details>
-        <summary>Is voting anonymous? Can I change a vote?</summary>
-        <p>Yes, and yes. Your browser keeps a random ID, and voting on the same pair again replaces your earlier answer. The server stores a salted hash of your IP address only to rate-limit spam. The “Your votes” tab is computed in your browser from the votes saved on this device.</p>
-      </details>
-      <details>
-        <summary>Can I get the data?</summary>
-        <p>The current ranking is public JSON at <a id="api-link" href="#">/api/rankings</a>. The capability list is <a href="features.json">features.json</a>.</p>
-      </details>
-    </section>
+    <a class="next-panel" href="leaderboard.html" data-page>
+      <span>
+        <b>Leaderboard</b>
+        <span id="community-count">See how everyone ranks all 100 capabilities.</span>
+      </span>
+      <span class="next-arrow" aria-hidden="true">→</span>
+    </a>
   </main>
 
   <footer class="footer page">
-    <p>Rank AI Capacity · Inspired by a chart of projected AI capability milestones · Rankings refresh about every two minutes.</p>
+    <p>Rank AI Capacity by <a href="https://zhongxuanwu.github.io/">Zhongxuan Wu</a></p>
   </footer>
 </body>
 </html>

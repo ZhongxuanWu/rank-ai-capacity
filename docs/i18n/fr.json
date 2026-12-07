@@ -11,7 +11,7 @@
     "nav.leaderboard": "Classement",
     "theme.toggle": "Mode sombre",
     "language.label": "Langue",
-    "footer": "Rank AI Capacity, par {author}. Propulsé par {claudeCode} et {codex}.",
+    "footer": "Propulsé par {claudeCode} et {codex}.",
 
     "common.loading": "Chargement…",
     "common.howItWorks": "Comment ça marche",

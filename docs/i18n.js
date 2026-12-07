@@ -26,7 +26,7 @@ let strings = {};
 let fallback = {};
 let content = null; // translated capability list (non-English only)
 
-export async function initI18n() {
+export async function initI18n({ beforeLanguageChange } = {}) {
   const [own, english] = await Promise.all([
     loadDictionary(lang),
     lang === "en" ? Promise.resolve(null) : loadDictionary("en"),
@@ -35,7 +35,7 @@ export async function initI18n() {
   fallback = english?.ui ?? {};
   content = lang === "en" ? null : own;
   applyTranslations();
-  initLanguagePicker();
+  initLanguagePicker(beforeLanguageChange);
   document.documentElement.classList.remove("i18n-pending");
 }
 
@@ -148,7 +148,7 @@ export function applyTranslations(root = document) {
 
 // A native <select> laid over a compact button: full language names in the menu,
 // the current language's name (or code, on phones) on the button.
-function initLanguagePicker() {
+function initLanguagePicker(beforeLanguageChange) {
   const select = document.getElementById("lang-select");
   if (!select) return;
   const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
@@ -170,6 +170,7 @@ function initLanguagePicker() {
     }
     const url = new URL(location.href);
     url.searchParams.set("lang", select.value);
+    beforeLanguageChange?.(url);
     location.assign(url);
   });
 }

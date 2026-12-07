@@ -33,7 +33,12 @@ init();
 
 async function init() {
   initTheme();
-  await initI18n();
+  await initI18n({
+    beforeLanguageChange(url) {
+      // Carry the unanswered pair through the language reload, in the same order.
+      if (state.pair && !state.busy) url.searchParams.set("pair", state.pair.join("-"));
+    },
+  });
   for (const link of document.querySelectorAll("a[data-page]")) link.href = pageLink(link.getAttribute("href"));
   els.steps.hidden = Object.keys(state.myVotes).length >= NEW_VISITOR_VOTES;
   // Right-to-left pages mirror the duel, so the first option sits on the right.
@@ -53,7 +58,9 @@ async function init() {
   }
 
   updateProgress();
-  showNextPair();
+  state.pair = restorePair();
+  if (state.pair) renderPair();
+  else showNextPair();
   queue.flush();
   await refreshCommunity();
   setInterval(() => {
@@ -118,6 +125,18 @@ function skip() {
   showNextPair();
 }
 
+function restorePair() {
+  const url = new URL(location.href);
+  const value = url.searchParams.get("pair");
+  if (value === null) return null;
+  // Consume this once so an ordinary refresh still chooses a new question.
+  url.searchParams.delete("pair");
+  history.replaceState(history.state, "", url);
+  if (!/^\d+-\d+$/.test(value)) return null;
+  const pair = value.split("-").map(Number);
+  return pair[0] !== pair[1] && pair.every((id) => state.data.byId.has(id)) ? pair : null;
+}
+
 function showNextPair() {
   state.pair = choosePair({
     features: state.data.features,
@@ -127,6 +146,10 @@ function showNextPair() {
   });
   state.recent = rememberPair(state.recent, state.pair);
   storage.setJSON(KEYS.recent, state.recent);
+  renderPair();
+}
+
+function renderPair() {
   state.pair.forEach((id, i) => {
     const el = i === 0 ? els.left : els.right;
     const feature = state.data.byId.get(id);

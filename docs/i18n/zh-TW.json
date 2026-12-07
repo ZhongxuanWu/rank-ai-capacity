@@ -11,7 +11,7 @@
     "nav.leaderboard": "排行榜",
     "theme.toggle": "深色模式",
     "language.label": "語言",
-    "footer": "Rank AI Capacity 由 {author} 製作。技術支援：{claudeCode} 與 {codex}。",
+    "footer": "技術支援：{claudeCode} 與 {codex}。",
 
     "common.loading": "載入中…",
     "common.howItWorks": "使用說明",

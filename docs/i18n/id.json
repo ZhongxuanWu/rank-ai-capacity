@@ -11,7 +11,7 @@
     "nav.leaderboard": "Peringkat",
     "theme.toggle": "Mode gelap",
     "language.label": "Bahasa",
-    "footer": "Rank AI Capacity oleh {author}. Dibuat dengan {claudeCode} dan {codex}.",
+    "footer": "Dibuat dengan {claudeCode} dan {codex}.",
 
     "common.loading": "Memuat…",
     "common.howItWorks": "Cara kerjanya",

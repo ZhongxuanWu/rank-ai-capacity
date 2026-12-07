@@ -11,7 +11,7 @@
     "nav.leaderboard": "Msimamo",
     "theme.toggle": "Hali ya giza",
     "language.label": "Lugha",
-    "footer": "Rank AI Capacity, kazi ya {author}. Imeundwa kwa {claudeCode} na {codex}.",
+    "footer": "Imeundwa kwa {claudeCode} na {codex}.",
 
     "common.loading": "Inapakia…",
     "common.howItWorks": "Jinsi inavyofanya kazi",

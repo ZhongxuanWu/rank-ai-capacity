@@ -11,7 +11,7 @@
     "nav.leaderboard": "الترتيب",
     "theme.toggle": "الوضع الداكن",
     "language.label": "اللغة",
-    "footer": "Rank AI Capacity من إعداد {author}. بدعم من {claudeCode} و {codex}.",
+    "footer": "بدعم من {claudeCode} و {codex}.",
 
     "common.loading": "جارٍ التحميل…",
     "common.howItWorks": "طريقة العمل",

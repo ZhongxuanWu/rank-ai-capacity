@@ -11,7 +11,7 @@
     "nav.leaderboard": "Rangliste",
     "theme.toggle": "Dunkelmodus",
     "language.label": "Sprache",
-    "footer": "Rank AI Capacity von {author}. Entwickelt mit {claudeCode} und {codex}.",
+    "footer": "Entwickelt mit {claudeCode} und {codex}.",
 
     "common.loading": "Wird geladen …",
     "common.howItWorks": "So funktioniert’s",

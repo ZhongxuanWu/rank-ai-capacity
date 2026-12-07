@@ -11,7 +11,7 @@
     "nav.leaderboard": "Classifica",
     "theme.toggle": "Modalità scura",
     "language.label": "Lingua",
-    "footer": "Rank AI Capacity, di {author}. Realizzato con {claudeCode} e {codex}.",
+    "footer": "Realizzato con {claudeCode} e {codex}.",
 
     "common.loading": "Caricamento…",
     "common.howItWorks": "Come funziona",

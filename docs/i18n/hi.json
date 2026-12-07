@@ -11,7 +11,7 @@
     "nav.leaderboard": "लीडरबोर्ड",
     "theme.toggle": "डार्क मोड",
     "language.label": "भाषा",
-    "footer": "Rank AI Capacity, {author} द्वारा। {claudeCode} और {codex} द्वारा संचालित।",
+    "footer": "{claudeCode} और {codex} द्वारा संचालित।",
 
     "common.loading": "लोड हो रहा है…",
     "common.howItWorks": "यह कैसे काम करता है",

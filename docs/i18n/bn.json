@@ -11,7 +11,7 @@
     "nav.leaderboard": "লিডারবোর্ড",
     "theme.toggle": "ডার্ক মোড",
     "language.label": "ভাষা",
-    "footer": "Rank AI Capacity, তৈরি করেছেন {author}। {claudeCode} ও {codex} দ্বারা চালিত।",
+    "footer": "{claudeCode} ও {codex} দ্বারা চালিত।",
 
     "common.loading": "লোড হচ্ছে…",
     "common.howItWorks": "কীভাবে কাজ করে",

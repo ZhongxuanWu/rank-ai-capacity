@@ -11,7 +11,7 @@
     "nav.leaderboard": "순위",
     "theme.toggle": "다크 모드",
     "language.label": "언어",
-    "footer": "Rank AI Capacity 제작: {author}. {claudeCode}와 {codex}로 개발했어요.",
+    "footer": "{claudeCode}와 {codex}로 개발했어요.",
 
     "common.loading": "불러오는 중…",
     "common.howItWorks": "이용 방법",

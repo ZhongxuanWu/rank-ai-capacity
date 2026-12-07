@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rank AI Capacity</title>
-  <meta name="description" content="Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.">
+  <title data-i18n="meta.voteTitle">Rank AI Capacity</title>
+  <meta name="description" data-i18n-attr="content:meta.voteDescription" content="Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.">
   <meta property="og:title" content="Rank AI Capacity">
-  <meta property="og:description" content="Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.">
+  <meta property="og:description" data-i18n-attr="content:meta.voteDescription" content="Which future AI capability arrives first? Pick one from each pair and help rank 100 future AI capabilities.">
   <meta property="og:type" content="website">
-  <script>try { if (localStorage.getItem("rac:theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+  <script src="boot.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M7 9h6M7 16h11M7 23h18' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,16 +18,22 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" data-page aria-label="Rank AI Capacity home">
+    <a class="brand" href="index.html" data-page data-i18n-attr="aria-label:nav.home" aria-label="Rank AI Capacity home">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h5M3 10h9M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span>Rank AI Capacity</span>
     </a>
-    <nav class="nav" aria-label="Pages">
-      <a href="index.html" data-page aria-current="page">Vote</a>
-      <a href="leaderboard.html" data-page>Leaderboard</a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.pages" aria-label="Pages">
+      <a href="index.html" data-page aria-current="page" data-i18n="nav.vote">Vote</a>
+      <a href="leaderboard.html" data-page data-i18n="nav.leaderboard">Leaderboard</a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">
+      <label class="lang-picker" data-i18n-attr="title:language.label" title="Language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg>
+        <span class="lang-name" aria-hidden="true">English</span>
+        <span class="lang-code" aria-hidden="true">EN</span>
+        <select id="lang-select" data-i18n-attr="aria-label:language.label" aria-label="Language"></select>
+      </label>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle" aria-label="Dark mode" title="Dark mode">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       </button>
@@ -37,52 +43,51 @@
 
   <main class="vote-page page">
     <section class="intro" aria-labelledby="vote-title">
-      <p class="eyebrow">100 future AI capabilities · ranked by everyone</p>
-      <h1 id="vote-title">Which will AI achieve first?</h1>
-      <p class="lede">Pick the capability you think AI will reach sooner. There's no right answer. Your picks join everyone else's to rank all 100.</p>
+      <h1 id="vote-title" data-i18n="vote.title">Which will AI achieve first?</h1>
+      <p class="lede" data-i18n="vote.lede">Pick the capability you think AI will reach sooner. There's no right answer. Your picks join everyone else's to rank all 100.</p>
     </section>
 
-    <ol class="steps" id="steps" aria-label="How it works">
-      <li><b>1</b>Read both capabilities</li>
-      <li><b>2</b>Click the one AI will reach first</li>
-      <li><b>3</b>Keep going, or skip a pair you can't call</li>
+    <ol class="steps" id="steps" data-i18n-attr="aria-label:common.howItWorks" aria-label="How it works">
+      <li><b data-i18n-num="1">1</b><span data-i18n="vote.step1">Read both capabilities</span></li>
+      <li><b data-i18n-num="2">2</b><span data-i18n="vote.step2">Click the one AI will reach first</span></li>
+      <li><b data-i18n-num="3">3</b><span data-i18n="vote.step3">Keep going, or skip a pair you can't call</span></li>
     </ol>
 
     <div class="duel">
       <button type="button" class="option" id="opt-left">
         <span class="opt-top"><span class="pill pill-cat"><i class="dot"></i><span class="opt-cat"></span></span><kbd aria-hidden="true">←</kbd></span>
-        <span class="opt-text">Loading…</span>
-        <span class="choose" aria-hidden="true"></span>
+        <span class="opt-text" data-i18n="common.loading">Loading…</span>
+        <span class="choose" aria-hidden="true" data-i18n-attr="data-idle:vote.choose;data-chosen:vote.sooner;data-passed:vote.later" data-idle="This comes first" data-chosen="Sooner ✓" data-passed="Later"></span>
       </button>
-      <span class="vs" aria-hidden="true">or</span>
+      <span class="vs" aria-hidden="true" data-i18n="vote.or">or</span>
       <button type="button" class="option" id="opt-right">
         <span class="opt-top"><span class="pill pill-cat"><i class="dot"></i><span class="opt-cat"></span></span><kbd aria-hidden="true">→</kbd></span>
-        <span class="opt-text">Loading…</span>
-        <span class="choose" aria-hidden="true"></span>
+        <span class="opt-text" data-i18n="common.loading">Loading…</span>
+        <span class="choose" aria-hidden="true" data-i18n-attr="data-idle:vote.choose;data-chosen:vote.sooner;data-passed:vote.later" data-idle="This comes first" data-chosen="Sooner ✓" data-passed="Later"></span>
       </button>
     </div>
 
     <div class="vote-foot">
       <div class="foot-left">
-        <button type="button" class="btn btn-outline btn-sm" id="skip">Skip this pair</button>
-        <span id="progress">You haven't voted yet.</span>
+        <button type="button" class="btn btn-outline btn-sm" id="skip" data-i18n="vote.skip">Skip this pair</button>
+        <span id="progress" data-i18n="vote.none">You haven't voted yet.</span>
       </div>
-      <p class="hint">Keyboard: <kbd>←</kbd> <kbd>→</kbd> to pick, <kbd>S</kbd> to skip</p>
+      <p class="hint" data-i18n-html="vote.keyboard">Keyboard: <kbd data-slot="left">←</kbd> <kbd data-slot="right">→</kbd> to pick, <kbd data-slot="skip">S</kbd> to skip</p>
     </div>
     <p id="vote-status" class="status" role="status" aria-live="polite"></p>
     <p class="sr-only" id="sr-live" aria-live="polite"></p>
 
     <a class="next-panel" href="leaderboard.html" data-page>
       <span>
-        <b>Leaderboard</b>
-        <span id="community-count">See how everyone ranks all 100 capabilities.</span>
+        <b data-i18n="nav.leaderboard">Leaderboard</b>
+        <span id="community-count" data-i18n="vote.nextText">See how everyone ranks all 100 capabilities.</span>
       </span>
-      <span class="next-arrow" aria-hidden="true">→</span>
+      <span class="next-arrow arrow" aria-hidden="true">→</span>
     </a>
   </main>
 
   <footer class="footer page">
-    <p>Rank AI Capacity by <a href="https://zhongxuanwu.github.io/">Zhongxuan Wu</a></p>
+    <p data-i18n-html="footer">Rank AI Capacity by <a data-slot="author" href="https://zhongxuanwu.github.io/">Zhongxuan Wu</a>. Powered by <a data-slot="claudeCode" href="https://claude.com/product/claude-code">Claude Code</a> and <a data-slot="codex" href="https://openai.com/codex/">Codex</a>.</p>
   </footer>
 </body>
 </html>

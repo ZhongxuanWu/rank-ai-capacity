@@ -1,18 +1,7 @@
 // Leaderboard page: summary cards, the ranked table, the difficulty ladder.
 import { bradleyTerry, rankItems } from "./ranking.js";
-import {
-  API_BASE,
-  createVoteQueue,
-  escapeHTML,
-  fetchRankings,
-  formatNumber,
-  initTheme,
-  loadFeatures,
-  loadMyVotes,
-  pageLink,
-  plural,
-  timeAgo,
-} from "./shared.js";
+import { escapeHTML, formatNumber, formatPercent, initI18n, isRTL, t, tHTML, tierLabel, timeAgo } from "./i18n.js";
+import { API_BASE, createVoteQueue, fetchRankings, initTheme, loadFeatures, loadMyVotes, pageLink } from "./shared.js";
 
 const REFRESH_MS = 60_000;
 const SURPRISE_MIN_VOTES = 200; // below this, rank-vs-tier gaps are mostly noise
@@ -43,13 +32,13 @@ const els = {
   cardSurprise: byId("card-surprise"),
   cardVotes: byId("card-votes"),
   cardLive: byId("card-live"),
-  apiLink: byId("api-link"),
 };
 
 init();
 
 async function init() {
   initTheme();
+  await initI18n();
   for (const link of document.querySelectorAll("a[data-page]")) link.href = pageLink(link.getAttribute("href"));
   bindEvents();
   selectTab(state.view);
@@ -58,14 +47,14 @@ async function init() {
     state.data = await loadFeatures();
   } catch (err) {
     console.error(err);
-    els.empty.textContent = "Couldn't load the capability list. Please reload the page.";
+    els.empty.textContent = t("board.loadError");
     els.empty.hidden = false;
     return;
   }
 
   for (const [key, label] of Object.entries(state.data.categories)) els.category.add(new Option(label, key));
-  for (const [key, info] of Object.entries(state.data.tiers)) els.tier.add(new Option(`T${key} · ${info.name}`, key));
-  if (API_BASE) els.apiLink.href = `${API_BASE}/api/rankings`;
+  for (const [key, info] of Object.entries(state.data.tiers)) els.tier.add(new Option(tierLabel(key, info.name), key));
+  if (API_BASE) byId("api-link").href = `${API_BASE}/api/rankings`; // looked up late: translation re-creates the link
 
   renderAll();
   createVoteQueue().flush(); // send any votes still queued from the vote page
@@ -142,38 +131,47 @@ function renderAll() {
 function renderCards() {
   const c = state.community;
   const mine = Object.keys(state.myVotes).length;
+  const voteLink = pageLink("index.html");
   if (!c) {
-    const message = state.communityError ? "Couldn't load the ranking. Trying again every minute." : "Loading…";
+    const message = state.communityError ? t("card.error") : t("common.loading");
     for (const el of [els.cardSoon, els.cardLate, els.cardSurprise, els.cardVotes]) el.textContent = message;
     return;
   }
 
   const rows = c.features;
   if (c.totalVotes === 0) {
-    els.cardSoon.textContent = "No votes yet. The first votes decide what tops the list.";
-    els.cardLate.textContent = "No votes yet. Laplace's Demon is waiting somewhere down here.";
-    els.cardSurprise.textContent = "Surprises appear once voters disagree with the difficulty tiers.";
-    els.cardVotes.innerHTML = `No votes yet. <a href="${pageLink("index.html")}">Cast the first one</a>.`;
+    els.cardSoon.textContent = t("card.soonestEmpty");
+    els.cardLate.textContent = t("card.latestEmpty");
+    els.cardSurprise.textContent = t("card.surpriseEmpty");
+    els.cardVotes.innerHTML = tHTML("card.participationEmpty", {}, { link: voteLink });
   } else {
     els.cardSoon.innerHTML = topListHTML(rows.slice(0, 3));
     els.cardLate.innerHTML = topListHTML(rows.slice(-3).reverse());
     els.cardSurprise.innerHTML = surpriseHTML(c);
-    const yours = mine ? `You've added ${formatNumber(mine)}.` : `<a href="${pageLink("index.html")}">Add yours</a>.`;
-    els.cardVotes.innerHTML = `<strong>${formatNumber(c.totalVotes)}</strong> ${c.totalVotes === 1 ? "vote" : "votes"} from <strong>${formatNumber(
-      c.totalVoters,
-    )}</strong> ${c.totalVoters === 1 ? "person" : "people"}. ${yours}`;
+    const strong = { strong: true };
+    const total = tHTML(
+      "card.participationText",
+      {
+        count: c.totalVotes,
+        votes: { html: tHTML("count.votes", { count: c.totalVotes }, strong) },
+        people: { html: tHTML("count.people", { count: c.totalVoters }, strong) },
+      },
+      strong,
+    );
+    const yours = mine ? tHTML("card.youAdded", { count: mine }) : tHTML("card.addYours", {}, { link: voteLink });
+    els.cardVotes.innerHTML = `${total} ${yours}`;
   }
   els.cardLive.hidden = state.communityError;
 }
 
 function topListHTML(rows) {
-  return `<ol>${rows.map((row) => `<li><span>#${row.rank}</span>${escapeHTML(state.data.byId.get(row.id).text)}</li>`).join("")}</ol>`;
+  return `<ol>${rows.map((row) => `<li><span>#${formatNumber(row.rank)}</span>${escapeHTML(state.data.byId.get(row.id).text)}</li>`).join("")}</ol>`;
 }
 
 // The capability whose community rank is furthest from its design tier.
 function surpriseHTML(c) {
   if (c.totalVotes < SURPRISE_MIN_VOTES) {
-    return `Needs about ${formatNumber(SURPRISE_MIN_VOTES - c.totalVotes)} more votes before rank-versus-tier gaps mean much.`;
+    return escapeHTML(t("card.surpriseNeeds", { count: SURPRISE_MIN_VOTES - c.totalVotes }));
   }
   const perTier = c.features.length / Object.keys(state.data.tiers).length;
   let best = null;
@@ -185,12 +183,10 @@ function surpriseHTML(c) {
       best = { row, feature, delta };
     }
   }
-  if (!best || Math.abs(best.delta) < 2) return "No big surprises yet. Voters broadly agree with the difficulty tiers.";
-  const direction = best.delta < 0 ? "far sooner" : "far later";
-  const tier = state.data.tiers[best.feature.tier];
-  return `<strong>${escapeHTML(best.feature.text)}</strong><span class="note">Voters rank it #${best.row.rank}, ${direction} than its design tier, T${
-    best.feature.tier
-  } · ${escapeHTML(tier.name)}.</span>`;
+  if (!best || Math.abs(best.delta) < 2) return escapeHTML(t("card.surpriseNone"));
+  const tier = tierLabel(best.feature.tier, state.data.tiers[best.feature.tier].name);
+  const note = t(best.delta < 0 ? "card.surpriseSooner" : "card.surpriseLater", { rank: best.row.rank, tier });
+  return `<strong>${escapeHTML(best.feature.text)}</strong><span class="note">${escapeHTML(note)}</span>`;
 }
 
 function renderBoard() {
@@ -215,10 +211,10 @@ function renderBoard() {
 
   let empty = "";
   if (rows.length === 0) {
-    if (state.view === "mine") empty = `You haven't voted yet. <a href="${pageLink("index.html")}">Vote on a few pairs</a> and your own ranking appears here.`;
-    else empty = state.communityError ? "Couldn't load the community ranking. Trying again every minute." : "Loading the ranking…";
+    if (state.view === "mine") empty = tHTML("board.mineEmpty", {}, { link: pageLink("index.html") });
+    else empty = escapeHTML(state.communityError ? t("board.error") : t("board.loading"));
   } else if (visible.length === 0) {
-    empty = "No capabilities match these filters.";
+    empty = escapeHTML(t("board.noMatch"));
   }
   els.empty.innerHTML = empty;
   els.empty.hidden = !empty;
@@ -243,40 +239,45 @@ function sortRows(rows) {
 function renderStats() {
   if (state.view === "mine") {
     const count = Object.keys(state.myVotes).length;
-    els.stats.textContent = count
-      ? `Your own ranking from ${plural(count, "vote", "votes")} on this device. It lists only capabilities you've compared.`
-      : "Your own ranking appears here once you vote.";
+    els.stats.textContent = count ? t("stats.mine", { count }) : t("stats.mineEmpty");
     return;
   }
   const c = state.community;
   if (!c) {
-    els.stats.textContent = state.communityError ? "Couldn't reach the vote server." : "Loading the ranking…";
+    els.stats.textContent = state.communityError ? t("stats.offline") : t("board.loading");
     return;
   }
-  const stale = state.communityError ? " Couldn't refresh just now." : "";
+  const stale = state.communityError ? ` ${t("stats.stale")}` : "";
   els.stats.textContent =
     c.totalVotes === 0
-      ? "No votes yet."
-      : `Everyone's ranking of all ${c.features.length} capabilities from ${plural(c.totalVotes, "vote", "votes")} · updated ${timeAgo(c.updatedAt)}.${stale}`;
+      ? t("stats.none")
+      : t("stats.community", {
+          count: c.totalVotes,
+          total: c.features.length,
+          votes: t("count.votes", { count: c.totalVotes }),
+          time: timeAgo(c.updatedAt),
+        }) + stale;
 }
 
 function rowHTML(row) {
   const f = state.data.byId.get(row.id);
-  const percent = Math.round(row.p * 100);
+  const percent = formatPercent(row.p);
   const thin = row.n < 3;
   const unranked = row.n === 0; // no data yet: its position is just list order
-  const votes = plural(row.n, "vote", "votes");
-  const note = unranked ? " · not ranked yet" : thin ? " · few votes so far" : "";
+  const votes = t("count.votes", { count: row.n });
+  const note = unranked ? ` · ${t("board.notRanked")}` : thin ? ` · ${t("board.fewVotes")}` : "";
   return `<tr${thin ? ' class="thin"' : ""}>
-    <td class="c-rank">${unranked ? '<span aria-label="not ranked yet">–</span>' : row.rank}</td>
+    <td class="c-rank">${unranked ? `<span aria-label="${escapeHTML(t("board.notRanked"))}">–</span>` : formatNumber(row.rank)}</td>
     <td class="c-cap"><span class="cap-wrap"><span class="cat-bar cat-${f.category}" aria-hidden="true"></span><span class="cap-body"><span class="cap-text">${escapeHTML(
       f.text,
-    )}</span><span class="cap-meta">${escapeHTML(state.data.categories[f.category])}<span class="meta-votes"> · ${votes}</span>${note}</span></span></span></td>
-    <td class="c-chance"><span class="bar" title="${percent}% chance it arrives before a typical capability"><span class="bar-fill" style="width:${
+    )}</span><span class="cap-meta">${escapeHTML(state.data.categories[f.category])}<span class="meta-votes"> · ${escapeHTML(votes)}</span>${escapeHTML(
+      note,
+    )}</span></span></span></td>
+    <td class="c-chance"><span class="bar" title="${escapeHTML(t("board.barTitle", { percent }))}"><span class="bar-fill" style="width:${
       row.p * 100
-    }%"></span></span><span class="pct">${percent}%</span></td>
+    }%"></span></span><span class="pct">${percent}</span></td>
     <td class="c-votes">${formatNumber(row.n)}</td>
-    <td class="c-tier"><span class="tier-tag"><b>T${f.tier}</b>${escapeHTML(state.data.tiers[f.tier].name)}</span></td>
+    <td class="c-tier"><span class="tier-tag"><b>${escapeHTML(t("tier.short", { n: f.tier }))}</b>${escapeHTML(state.data.tiers[f.tier].name)}</span></td>
   </tr>`;
 }
 
@@ -291,19 +292,22 @@ function renderLadder() {
   els.ladder.innerHTML = Object.entries(state.data.tiers)
     .map(([tier, info]) => {
       const memberRanks = state.data.features.filter((f) => String(f.tier) === tier).map((f) => ranks.get(f.id)).filter(Boolean);
-      let track = '<span class="range-empty">No votes yet</span>';
+      let track = `<span class="range-empty">${escapeHTML(t("ladder.noVotes"))}</span>`;
       let average = "—";
       if (memberRanks.length) {
         const mean = memberRanks.reduce((sum, r) => sum + r, 0) / memberRanks.length;
         const low = Math.min(...memberRanks);
         const high = Math.max(...memberRanks);
-        average = String(Math.round(mean));
-        track = `<span class="range" title="Ranks ${low} to ${high}, average ${average}"><span class="range-span" style="left:${position(low)}%;width:${
+        average = formatNumber(Math.round(mean));
+        const title = t("ladder.rangeTitle", { low, high, average: Math.round(mean) });
+        // Right-to-left pages run the track from the right: soonest on the right.
+        const side = isRTL ? "right" : "left";
+        track = `<span class="range" title="${escapeHTML(title)}"><span class="range-span" style="${side}:${position(low)}%;width:${
           position(high) - position(low)
-        }%"></span><span class="range-dot" style="left:${position(mean)}%"></span></span>`;
+        }%"></span><span class="range-dot" style="${side}:${position(mean)}%"></span></span>`;
       }
       return `<li>
-        <span class="tier-num">T${tier}</span>
+        <span class="tier-num">${escapeHTML(t("tier.short", { n: Number(tier) }))}</span>
         <span class="tier-info"><b>${escapeHTML(info.name)}</b><span>${escapeHTML(info.blurb)}</span></span>
         <span class="tier-track">${track}</span>
         <span class="tier-avg">${average}</span>

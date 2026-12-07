@@ -1,8 +1,9 @@
 // Code shared by the vote page (vote.js) and the leaderboard page (leaderboard.js).
 import { API_BASE as CONFIGURED_API_BASE } from "./config.js";
+import { localizeContent, t } from "./i18n.js";
 
 export const API_BASE = resolveApiBase();
-export const KEYS = { voter: "rac:voter", votes: "rac:votes", pending: "rac:pending", theme: "rac:theme" };
+export const KEYS = { voter: "rac:voter", votes: "rac:votes", pending: "rac:pending", recent: "rac:recent", theme: "rac:theme", lang: "rac:lang" };
 const VOTER_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
 
 export const storage = openStorage();
@@ -12,7 +13,7 @@ export const storage = openStorage();
 export async function loadFeatures() {
   const response = await fetch("features.json");
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
+  const data = localizeContent(await response.json());
   return { ...data, byId: new Map(data.features.map((f) => [f.id, f])) };
 }
 
@@ -30,10 +31,6 @@ export function loadMyVotes() {
 
 export function saveMyVotes(votes) {
   storage.setJSON(KEYS.votes, votes);
-}
-
-export function pairKey(x, y) {
-  return x < y ? `${x}-${y}` : `${y}-${x}`;
 }
 
 /* ---------- Vote queue ---------- */
@@ -60,7 +57,7 @@ export function createVoteQueue({ onStatus = () => {}, onSent = () => {} } = {})
           body: JSON.stringify({ voter, sooner: next.sooner, later: next.later }),
         });
         if (response.status === 429) {
-          onStatus("You're voting faster than the server accepts. Your votes are saved and will be sent in a minute.");
+          onStatus(t("status.rateLimited"));
           retryIn = 60_000;
           break;
         }
@@ -72,7 +69,7 @@ export function createVoteQueue({ onStatus = () => {}, onSent = () => {} } = {})
       }
     } catch (err) {
       console.warn(err);
-      onStatus("Can't reach the vote server. Your votes are saved on this device and will be sent when it's back.");
+      onStatus(t("status.offline"));
       retryIn = 15_000;
     } finally {
       storage.setJSON(KEYS.pending, pending);
@@ -132,14 +129,15 @@ function resolveApiBase() {
   return (CONFIGURED_API_BASE || "").replace(/\/+$/, "");
 }
 
-/** Keep a local-API override when linking between the two pages during development. */
+/** Carry ?lang= and a local-API override (?api=) over when linking between the two pages. */
 export function pageLink(path) {
-  const override = new URLSearchParams(location.search).get("api");
-  if (!override || override !== API_BASE) return path;
+  const current = new URLSearchParams(location.search);
   const [base, query = ""] = path.split("?");
   const params = new URLSearchParams(query);
-  params.set("api", override);
-  return `${base}?${params}`;
+  if (current.get("lang")) params.set("lang", current.get("lang"));
+  if (current.get("api") && current.get("api") === API_BASE) params.set("api", current.get("api"));
+  const search = params.toString();
+  return search ? `${base}?${search}` : base;
 }
 
 // localStorage when available; falls back to memory (private windows, blocked storage).
@@ -183,28 +181,6 @@ function openStorage() {
       set(key, JSON.stringify(value));
     },
   };
-}
-
-export function timeAgo(timestamp) {
-  const seconds = Math.max(0, Math.round((Date.now() - timestamp) / 1000));
-  if (seconds < 45) return "just now";
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes} min ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 48) return `${hours} h ago`;
-  return new Date(timestamp).toLocaleDateString();
-}
-
-export function formatNumber(value) {
-  return Number(value).toLocaleString("en-US");
-}
-
-export function plural(count, one, many) {
-  return `${formatNumber(count)} ${count === 1 ? one : many}`;
-}
-
-export function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 }
 
 export function prefersReducedMotion() {

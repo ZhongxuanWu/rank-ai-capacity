@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Leaderboard · Rank AI Capacity</title>
-  <meta name="description" content="How everyone ranks 100 future AI capabilities, from imminent to impossible.">
-  <meta property="og:title" content="Leaderboard · Rank AI Capacity">
-  <meta property="og:description" content="How everyone ranks 100 future AI capabilities, from imminent to impossible.">
+  <title data-i18n="meta.leaderboardTitle">Leaderboard · Rank AI Capacity</title>
+  <meta name="description" data-i18n-attr="content:meta.leaderboardDescription" content="How everyone ranks 100 future AI capabilities, from imminent to impossible.">
+  <meta property="og:title" data-i18n-attr="content:meta.leaderboardTitle" content="Leaderboard · Rank AI Capacity">
+  <meta property="og:description" data-i18n-attr="content:meta.leaderboardDescription" content="How everyone ranks 100 future AI capabilities, from imminent to impossible.">
   <meta property="og:type" content="website">
-  <script>try { if (localStorage.getItem("rac:theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+  <script src="boot.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M7 9h6M7 16h11M7 23h18' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,16 +18,22 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" data-page aria-label="Rank AI Capacity home">
+    <a class="brand" href="index.html" data-page data-i18n-attr="aria-label:nav.home" aria-label="Rank AI Capacity home">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h5M3 10h9M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span>Rank AI Capacity</span>
     </a>
-    <nav class="nav" aria-label="Pages">
-      <a href="index.html" data-page>Vote</a>
-      <a href="leaderboard.html" data-page aria-current="page">Leaderboard</a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.pages" aria-label="Pages">
+      <a href="index.html" data-page data-i18n="nav.vote">Vote</a>
+      <a href="leaderboard.html" data-page aria-current="page" data-i18n="nav.leaderboard">Leaderboard</a>
     </nav>
     <div class="top-actions">
-      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">
+      <label class="lang-picker" data-i18n-attr="title:language.label" title="Language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg>
+        <span class="lang-name" aria-hidden="true">English</span>
+        <span class="lang-code" aria-hidden="true">EN</span>
+        <select id="lang-select" data-i18n-attr="aria-label:language.label" aria-label="Language"></select>
+      </label>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle" aria-label="Dark mode" title="Dark mode">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
       </button>
@@ -37,54 +43,54 @@
 
   <main>
     <section class="hero page">
-      <h1>Future AI Capability Leaderboard</h1>
+      <h1 data-i18n="lb.title">Future AI Capability Leaderboard</h1>
       <div class="hero-side">
-        <p>How everyone ranks 100 future AI capabilities, from soonest to latest. Each vote compares two capabilities. The ranking combines all of them and refreshes every couple of minutes.</p>
+        <p data-i18n="lb.intro">How everyone ranks 100 future AI capabilities, from soonest to latest. Each vote compares two capabilities. The ranking combines all of them and refreshes every couple of minutes.</p>
         <div class="hero-actions">
-          <a class="btn btn-accent" href="index.html" data-page>Vote on pairs <span aria-hidden="true">→</span></a>
-          <a class="btn btn-outline" href="#faq">How it works</a>
+          <a class="btn btn-accent" href="index.html" data-page><span data-i18n="lb.voteCta">Vote on pairs</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="#faq" data-i18n="common.howItWorks">How it works</a>
         </div>
       </div>
     </section>
 
-    <section class="cards page" aria-label="Highlights">
+    <section class="cards page" data-i18n-attr="aria-label:lb.highlights" aria-label="Highlights">
       <article class="card">
-        <header><span class="pill">Expected soonest</span></header>
-        <div id="card-soon">Loading…</div>
+        <header><span class="pill" data-i18n="card.soonest">Expected soonest</span></header>
+        <div id="card-soon" data-i18n="common.loading">Loading…</div>
       </article>
       <article class="card">
-        <header><span class="pill">Expected last</span></header>
-        <div id="card-late">Loading…</div>
+        <header><span class="pill" data-i18n="card.latest">Expected last</span></header>
+        <div id="card-late" data-i18n="common.loading">Loading…</div>
       </article>
       <article class="card">
-        <header><span class="pill">Biggest surprise</span></header>
-        <div id="card-surprise">Loading…</div>
+        <header><span class="pill" data-i18n="card.surprise">Biggest surprise</span></header>
+        <div id="card-surprise" data-i18n="common.loading">Loading…</div>
       </article>
       <article class="card">
-        <header><span class="pill">Participation</span><span class="live" id="card-live" hidden>Live</span></header>
-        <div id="card-votes">Loading…</div>
+        <header><span class="pill" data-i18n="card.participation">Participation</span><span class="live" id="card-live" hidden data-i18n="card.live">Live</span></header>
+        <div id="card-votes" data-i18n="common.loading">Loading…</div>
       </article>
     </section>
 
     <section id="leaderboard" class="band" aria-labelledby="board-title">
       <div class="page">
         <div class="board-top">
-          <h2 id="board-title">Rankings</h2>
-          <p class="stats" id="stats">Loading the ranking…</p>
+          <h2 id="board-title" data-i18n="board.title">Rankings</h2>
+          <p class="stats" id="stats" data-i18n="board.loading">Loading the ranking…</p>
         </div>
 
         <div class="toolbar">
-          <input type="search" id="search" class="filter" placeholder="Filter, e.g. fusion, language, Mars" aria-label="Filter capabilities">
+          <input type="search" id="search" class="filter" data-i18n-attr="placeholder:board.filterPlaceholder;aria-label:board.filter" placeholder="Filter, e.g. fusion, language, Mars" aria-label="Filter capabilities">
           <div class="toolbar-row">
-            <label class="chip-select"><span>Category:</span>
-              <select id="category"><option value="">All</option></select>
+            <label class="chip-select"><span data-i18n="board.category">Category:</span>
+              <select id="category"><option value="" data-i18n="board.all">All</option></select>
             </label>
-            <label class="chip-select"><span>Tier:</span>
-              <select id="tier"><option value="">All</option></select>
+            <label class="chip-select"><span data-i18n="board.tier">Tier:</span>
+              <select id="tier"><option value="" data-i18n="board.all">All</option></select>
             </label>
-            <div class="segmented" role="tablist" aria-label="Whose ranking">
-              <button type="button" role="tab" id="tab-community" aria-selected="true" aria-controls="board-table" data-view="community">Everyone</button>
-              <button type="button" role="tab" id="tab-mine" aria-selected="false" aria-controls="board-table" data-view="mine">Your votes</button>
+            <div class="segmented" role="tablist" data-i18n-attr="aria-label:board.whose" aria-label="Whose ranking">
+              <button type="button" role="tab" id="tab-community" aria-selected="true" aria-controls="board-table" data-view="community" data-i18n="board.everyone">Everyone</button>
+              <button type="button" role="tab" id="tab-mine" aria-selected="false" aria-controls="board-table" data-view="mine" data-i18n="board.mine">Your votes</button>
             </div>
           </div>
         </div>
@@ -97,15 +103,15 @@
             <thead>
               <tr class="groups">
                 <th colspan="2"></th>
-                <th colspan="2" class="group">Community <span aria-hidden="true">↦</span></th>
-                <th class="group">Design <span aria-hidden="true">↦</span></th>
+                <th colspan="2" class="group"><span data-i18n="board.community">Community</span> <span class="arrow" aria-hidden="true">↦</span></th>
+                <th class="group"><span data-i18n="board.design">Design</span> <span class="arrow" aria-hidden="true">↦</span></th>
               </tr>
               <tr>
                 <th class="c-rank" aria-sort="ascending"><button type="button" data-sort="rank">#<i aria-hidden="true"></i></button></th>
-                <th class="c-cap">Capability</th>
-                <th class="c-chance"><span class="th-label">Chance sooner</span><small>vs. a typical capability</small></th>
-                <th class="c-votes"><button type="button" data-sort="votes">Votes<i aria-hidden="true"></i></button></th>
-                <th class="c-tier"><button type="button" data-sort="tier">Difficulty tier<i aria-hidden="true"></i></button></th>
+                <th class="c-cap" data-i18n="board.capability">Capability</th>
+                <th class="c-chance"><span class="th-label" data-i18n="board.chance">Chance sooner</span><small data-i18n="board.chanceNote">vs. a typical capability</small></th>
+                <th class="c-votes"><button type="button" data-sort="votes"><span data-i18n="board.votes">Votes</span><i aria-hidden="true"></i></button></th>
+                <th class="c-tier"><button type="button" data-sort="tier"><span data-i18n="board.difficulty">Difficulty tier</span><i aria-hidden="true"></i></button></th>
               </tr>
             </thead>
             <tbody id="board"></tbody>
@@ -116,45 +122,45 @@
     </section>
 
     <section id="ladder" class="ladder page" aria-labelledby="ladder-title">
-      <h2 id="ladder-title" class="rule-title">Difficulty ladder</h2>
-      <p class="section-dek">We designed the 100 capabilities as 10 tiers of 10, one per domain in every tier. The ladder runs from imminent to impossible, like a chart of projected capability milestones. Tiers are our guess. Here is where voters actually place each tier.</p>
+      <h2 id="ladder-title" class="rule-title" data-i18n="ladder.title">Difficulty ladder</h2>
+      <p class="section-dek" data-i18n="ladder.dek">We designed the 100 capabilities as 10 tiers of 10, one per domain in every tier. The ladder runs from imminent to impossible, like a chart of projected capability milestones. Tiers are our guess. Here is where voters actually place each tier.</p>
       <div class="ladder-head" aria-hidden="true">
-        <span>Tier</span><span></span><span>Where voters put it</span><span>Avg. rank</span>
+        <span data-i18n="ladder.tier">Tier</span><span></span><span><span data-i18n="ladder.where">Where voters put it</span> <span class="ladder-dir" data-i18n="ladder.direction">soonest → latest</span></span><span data-i18n="ladder.average">Avg. rank</span>
       </div>
       <ol class="ladder-list" id="ladder-list"></ol>
     </section>
 
     <section id="faq" class="faq page" aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
+      <h2 id="faq-title" data-i18n="faq.title">Frequently asked questions</h2>
       <details>
-        <summary>How is the ranking calculated?</summary>
-        <p>Each vote is one comparison: you expect AI to reach capability A before capability B. All comparisons are fitted with a Bradley–Terry model, the method behind chess ratings and many leaderboards. It gives every capability a strength, and the list is sorted by strength. A weak prior keeps capabilities with only a few votes near the middle instead of letting one vote send them to the top or bottom.</p>
+        <summary data-i18n="faq.q1">How is the ranking calculated?</summary>
+        <p data-i18n="faq.a1">Each vote is one comparison: you expect AI to reach capability A before capability B. All comparisons are fitted with a Bradley–Terry model, the method behind chess ratings and many leaderboards. It gives every capability a strength, and the list is sorted by strength. A weak prior keeps capabilities with only a few votes near the middle instead of letting one vote send them to the top or bottom.</p>
       </details>
       <details>
-        <summary>What does “Chance sooner” mean?</summary>
-        <p>The probability, according to the model, that the capability arrives before a typical capability on this list. 50% is the middle of the pack. 90% means voters expect it far earlier than most. 10% means far later.</p>
+        <summary data-i18n="faq.q2">What does “Chance sooner” mean?</summary>
+        <p data-i18n="faq.a2">The probability, according to the model, that the capability arrives before a typical capability on this list. 50% is the middle of the pack. 90% means voters expect it far earlier than most. 10% means far later.</p>
       </details>
       <details>
-        <summary>What are the difficulty tiers?</summary>
-        <p>The 100 capabilities form a 10 × 10 grid: 10 tiers, each with one capability from each of 10 domains. Tier 1 is close to what frontier AI can already do. Tier 10 is ruled out by known physics or logic, if they hold. The tiers are the designer's guess and play no part in the ranking. Vote cards don't show them, so they don't sway your answer. The Biggest surprise card and the difficulty ladder show where voters disagree with the design.</p>
+        <summary data-i18n="faq.q3">What are the difficulty tiers?</summary>
+        <p data-i18n="faq.a3">The 100 capabilities form a 10 × 10 grid: 10 tiers, each with one capability from each of 10 domains. Tier 1 is close to what frontier AI can already do. Tier 10 is ruled out by known physics or logic, if they hold. The tiers are the designer's guess and play no part in the ranking. Vote cards don't show them, so they don't sway your answer. The Biggest surprise card and the difficulty ladder show where voters disagree with the design.</p>
       </details>
       <details>
-        <summary>How are the pairs chosen?</summary>
-        <p>Capabilities with fewer votes come up more often, so all 100 get compared. Half the pairs are close contests. Early on that means neighbouring tiers, and once there are enough votes it means capabilities ranked near each other. Pairs you've already voted on are skipped.</p>
+        <summary data-i18n="faq.q4">How are the pairs chosen?</summary>
+        <p data-i18n="faq.a4">Capabilities with fewer votes come up more often, so all 100 get compared. Half the pairs are close contests. Early on that means neighbouring tiers, and once there are enough votes it means capabilities ranked near each other. Pairs you've already voted on are skipped.</p>
       </details>
       <details>
-        <summary>Is voting anonymous? Can I change a vote?</summary>
-        <p>Yes, and yes. Your browser keeps a random ID, and voting on the same pair again replaces your earlier answer. The server stores a salted hash of your IP address only to rate-limit spam. The “Your votes” tab is computed in your browser from the votes saved on this device.</p>
+        <summary data-i18n="faq.q5">Is voting anonymous? Can I change a vote?</summary>
+        <p data-i18n="faq.a5">Yes, and yes. Your browser keeps a random ID, and voting on the same pair again replaces your earlier answer. The server stores a salted hash of your IP address only to rate-limit spam. The “Your votes” tab is computed in your browser from the votes saved on this device.</p>
       </details>
       <details>
-        <summary>Can I get the data?</summary>
-        <p>The current ranking is public JSON at <a id="api-link" href="#">/api/rankings</a>. The capability list is <a href="features.json">features.json</a>.</p>
+        <summary data-i18n="faq.q6">Can I get the data?</summary>
+        <p data-i18n-html="faq.a6">The current ranking is public JSON at <a data-slot="api" id="api-link" href="#">/api/rankings</a>. The capability list is <a data-slot="features" href="features.json">features.json</a>.</p>
       </details>
     </section>
   </main>
 
   <footer class="footer page">
-    <p>Rank AI Capacity by <a href="https://zhongxuanwu.github.io/">Zhongxuan Wu</a></p>
+    <p data-i18n-html="footer">Rank AI Capacity by <a data-slot="author" href="https://zhongxuanwu.github.io/">Zhongxuan Wu</a>. Powered by <a data-slot="claudeCode" href="https://claude.com/product/claude-code">Claude Code</a> and <a data-slot="codex" href="https://openai.com/codex/">Codex</a>.</p>
   </footer>
 </body>
 </html>
